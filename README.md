@@ -336,31 +336,30 @@ streamlit run src/app.py
 
 ## Home Dashboard
 
-*(Add Screenshot Here)*
+<img width="1470" height="956" alt="Screenshot 2026-07-17 at 12 41 11 AM" src="https://github.com/user-attachments/assets/7db72e72-d617-4af8-b2a1-d0864440caf5" />
 
----
 
-## Album Analytics
-
-*(Add Screenshot Here)*
 
 ---
 
 ## Track Duration Analysis
 
-*(Add Screenshot Here)*
+<img width="1470" height="956" alt="Screenshot 2026-07-17 at 12 41 21 AM" src="https://github.com/user-attachments/assets/6bba7aa2-fc80-4529-a88a-8af2b3006204" />
+
 
 ---
 
 ## Explicit vs Clean Tracks
 
-*(Add Screenshot Here)*
+<img width="1470" height="956" alt="Screenshot 2026-07-17 at 12 41 27 AM" src="https://github.com/user-attachments/assets/676a9dbe-1bcf-4a2d-af3a-7a64915a55c9" />
+
 
 ---
 
 ## Track List
 
-*(Add Screenshot Here)*
+<img width="1470" height="956" alt="Screenshot 2026-07-17 at 12 41 34 AM" src="https://github.com/user-attachments/assets/7761efbd-dbbd-4794-b2e4-a9a968ab8bcd" />
+
 
 ---
 
