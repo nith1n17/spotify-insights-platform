@@ -12,14 +12,19 @@ CREATE TABLE IF NOT EXISTS albums (
 
     release_date DATE,
 
+    release_year INT,
+
     album_type VARCHAR(50),
 
     label_name VARCHAR(255),
 
-    total_tracks INT
+    total_tracks INT,
+
+    spotify_url TEXT,
+
+    album_cover TEXT
 
 );
-
 
 CREATE TABLE IF NOT EXISTS tracks (
 

@@ -6,18 +6,21 @@ def insert_album(album):
     cursor = connection.cursor()
 
     query = """
-    INSERT INTO albums
+    INSERT IGNORE INTO albums
     (
     album_id,
     album_name,
     artist_name,
     release_date,
+    release_year,
     album_type,
     label_name,
-    total_tracks
+    total_tracks,
+    spotify_url,
+    album_cover
     )
     VALUES
-    (%s,%s,%s,%s,%s,%s,%s)
+    (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
     """
 
     cursor.execute(
@@ -27,9 +30,12 @@ def insert_album(album):
             album["album_name"],
             album["artist"],
             album["release_date"],
+            album["release_year"],
             album["album_type"],
             album["label"],
-            album["total_tracks"]
+            album["total_tracks"],
+            album["spotify_url"],
+            album["album_cover"]
         )
     )
 
@@ -45,7 +51,7 @@ def insert_tracks(tracks, album_id):
     cursor = connection.cursor()
 
     query = """
-    INSERT INTO tracks
+    INSERT IGNORE INTO tracks
     (
     track_id,
     album_id,

@@ -1,5 +1,13 @@
 import re
 
+from analytics import (
+    get_album_runtime,
+    get_average_track_duration,
+    get_longest_track,
+    get_shortest_track,
+    get_explicit_percentage
+)
+
 from spotify_api import (
     get_album,
     get_album_tracks
@@ -10,37 +18,48 @@ from etl import (
     insert_tracks
 )
 
-album_url = input("Enter Spotify Album URL: ")
-
-album_id = re.search(
-    r'album/([a-zA-Z0-9]+)',
-    album_url
-).group(1)
-
-album = get_album(album_id)
-tracks = get_album_tracks(album_id)
-
-insert_album(album)
-
-insert_tracks(
-    tracks,
-    album["album_id"]
+from display import (
+    display_album,
+    display_tracks,
+    display_analytics
 )
 
-print("\nAlbum Details")
-print("-" * 40)
+def main():
 
-for key, value in album.items():
-    print(f"{key:<15}: {value}")
+    album_url = input("Enter Spotify Album URL: ")
 
-print("\nTracks")
-print("-" * 40)
+    album_id = re.search(
+        r'album/([a-zA-Z0-9]+)',
+        album_url
+    ).group(1)
 
-for track in tracks:
-    print(f"{track['track_number']:>2}. {track['track_name']}")
+    album = get_album(album_id)
+    tracks = get_album_tracks(album_id)
+
+    insert_album(album)
+    insert_tracks(
+        tracks,
+        album["album_id"]
+    )
+
+    runtime = get_album_runtime(album["album_id"])
+    average_duration = get_average_track_duration(album["album_id"])
+    longest_track = get_longest_track(album["album_id"])
+    shortest_track = get_shortest_track(album["album_id"])
+    explicit_percentage = get_explicit_percentage(album["album_id"])
+
+    display_album(album)
+
+    display_analytics(
+        runtime,
+        average_duration,
+        longest_track,
+        shortest_track,
+        explicit_percentage
+    )
+
+    display_tracks(tracks)
 
 
-print("\n")
-print("=" * 50)
-print("Album and tracks successfully inserted!")
-print("=" * 50)
+if __name__ == "__main__":
+    main()
